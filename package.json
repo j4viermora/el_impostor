@@ -1,0 +1,11 @@
+{
+  "name": "el-impostor",
+  "version": "1.0.0",
+  "description": "Juego de fiesta - Descubre quién miente",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["game", "party", "impostor"],
+  "license": "MIT"
+}

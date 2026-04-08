@@ -1,0 +1,8 @@
+{
+  "appId": "com.elimpostor.app",
+  "appName": "El Impostor",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>El Impostor</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="app">
+    <!-- Pantalla: Inicio -->
+    <section id="screen-home" class="screen active">
+      <div class="container">
+        <div class="logo">
+          <span class="logo-icon">🕵️</span>
+          <h1>El Impostor</h1>
+          <p class="subtitle">Descubre quién miente</p>
+        </div>
+        <div class="menu-buttons">
+          <button id="btn-new-game" class="btn btn-primary">Nueva Partida</button>
+          <button id="btn-continue" class="btn btn-secondary" style="display:none;">Continuar Partida</button>
+          <button id="btn-how-to-play" class="btn btn-outline">Cómo Jugar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla: Cómo Jugar -->
+    <section id="screen-how-to-play" class="screen">
+      <div class="container">
+        <h2>Cómo Jugar</h2>
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-number">1</span>
+            <p>Agrega los nombres de todos los jugadores.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-number">2</span>
+            <p>Configura cuántos impostores habrá y elige una categoría de palabras.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-number">3</span>
+            <p>Cada jugador toma el dispositivo y toca para ver su rol en secreto.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-number">4</span>
+            <p>Los jugadores normales ven una <strong>palabra secreta</strong>. Los impostores ven <strong>"Eres el Impostor"</strong>.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-number">5</span>
+            <p>Todos discuten y dan pistas sobre la palabra sin revelarla directamente.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-number">6</span>
+            <p>Voten para descubrir quién es el impostor. ¡El impostor intenta pasar desapercibido!</p>
+          </div>
+        </div>
+        <button id="btn-back-home" class="btn btn-outline">Volver</button>
+      </div>
+    </section>
+
+    <!-- Pantalla: Configuración -->
+    <section id="screen-setup" class="screen">
+      <div class="container">
+        <h2>Configurar Partida</h2>
+
+        <div class="form-group">
+          <label>Jugadores</label>
+          <div class="player-input-row">
+            <input type="text" id="input-player-name" placeholder="Nombre del jugador" maxlength="20" autocomplete="off">
+            <button id="btn-add-player" class="btn btn-small btn-primary">+</button>
+          </div>
+          <ul id="player-list" class="player-list"></ul>
+          <p id="player-count" class="hint">Mínimo 3 jugadores</p>
+        </div>
+
+        <div class="form-group">
+          <label>Número de Impostores</label>
+          <div class="stepper">
+            <button id="btn-dec-impostors" class="btn btn-small btn-outline">-</button>
+            <span id="impostor-count">1</span>
+            <button id="btn-inc-impostors" class="btn btn-small btn-outline">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="select-category" class="select">
+            <option value="random">Aleatorio</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Palabra personalizada (opcional)</label>
+          <input type="text" id="input-custom-word" placeholder="Dejar vacío para palabra aleatoria" maxlength="30" autocomplete="off">
+        </div>
+
+        <div class="setup-actions">
+          <button id="btn-start-game" class="btn btn-primary" disabled>Iniciar Juego</button>
+          <button id="btn-back-home-2" class="btn btn-outline">Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla: Turnos (pasar el celular) -->
+    <section id="screen-turn" class="screen">
+      <div class="container turn-container">
+        <h2 id="turn-player-name" class="turn-name"></h2>
+
+        <div id="turn-hidden" class="turn-card">
+          <p>Toca para ver tu rol</p>
+          <span class="tap-icon">👆</span>
+        </div>
+
+        <div id="turn-revealed" class="turn-card revealed" style="display:none;">
+          <p id="turn-role" class="role-text"></p>
+          <p id="turn-word" class="word-text"></p>
+        </div>
+
+        <button id="btn-next-turn" class="btn btn-primary" style="display:none;">Siguiente Jugador</button>
+        <p id="turn-progress" class="hint"></p>
+      </div>
+    </section>
+
+    <!-- Pantalla: Discusión / Votación -->
+    <section id="screen-discussion" class="screen">
+      <div class="container">
+        <h2>¡A Discutir!</h2>
+        <p class="discussion-hint">Todos los jugadores ya vieron su rol. Discutan y den pistas sobre la palabra.</p>
+        <p class="discussion-hint">Cuando estén listos, voten para descubrir al impostor.</p>
+
+        <div class="timer-section">
+          <div id="timer-display" class="timer">02:00</div>
+          <div class="timer-controls">
+            <button id="btn-timer-start" class="btn btn-small btn-primary">Iniciar Timer</button>
+            <button id="btn-timer-reset" class="btn btn-small btn-outline">Reiniciar</button>
+          </div>
+          <div class="timer-presets">
+            <button class="btn btn-tiny btn-outline timer-preset" data-time="60">1 min</button>
+            <button class="btn btn-tiny btn-outline timer-preset" data-time="120">2 min</button>
+            <button class="btn btn-tiny btn-outline timer-preset" data-time="180">3 min</button>
+            <button class="btn btn-tiny btn-outline timer-preset" data-time="300">5 min</button>
+          </div>
+        </div>
+
+        <button id="btn-reveal" class="btn btn-danger">Revelar Impostores</button>
+        <button id="btn-new-round" class="btn btn-secondary">Nueva Ronda (mismos jugadores)</button>
+      </div>
+    </section>
+
+    <!-- Pantalla: Resultado -->
+    <section id="screen-result" class="screen">
+      <div class="container">
+        <h2>¡Resultado!</h2>
+        <div id="result-impostors" class="result-card"></div>
+        <p class="result-word">La palabra era: <strong id="result-word"></strong></p>
+
+        <div class="result-actions">
+          <button id="btn-new-round-2" class="btn btn-primary">Jugar otra ronda</button>
+          <button id="btn-reset-game" class="btn btn-outline">Salir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal: Confirmar salida -->
+    <div id="modal-confirm-exit" class="modal-overlay" style="display:none;">
+      <div class="modal-box">
+        <p class="modal-text">¿Seguro que deseas salir?</p>
+        <p class="modal-subtext">Se perderá la partida actual</p>
+        <div class="modal-actions">
+          <button id="btn-confirm-exit" class="btn btn-danger">Sí, salir</button>
+          <button id="btn-cancel-exit" class="btn btn-outline">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/words.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
